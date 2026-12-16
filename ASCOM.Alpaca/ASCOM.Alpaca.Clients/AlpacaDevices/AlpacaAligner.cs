@@ -4,7 +4,10 @@ using ASCOM.Common.DeviceInterfaces;
 using ASCOM.Common.DeviceStateClasses;
 using ASCOM.Common.Interfaces;
 using System;
+using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
+using System.Net.Http;
 using System.Reflection;
 
 namespace ASCOM.Alpaca.Clients
@@ -186,27 +189,45 @@ namespace ASCOM.Alpaca.Clients
 
         public void FindHome()
         {
-            throw new System.NotImplementedException();
+            RemoteDevice.CallNoParameters(CreateParameters(longDeviceResponseTimeout, "FindHome", MemberTypes.Method));
         }
 
         public void Halt()
         {
-            throw new System.NotImplementedException();
+            RemoteDevice.CallNoParameters(CreateParameters(longDeviceResponseTimeout, "Halt", MemberTypes.Method));
         }
 
         public void Move(double X, double Y, double Z)
         {
-            throw new System.NotImplementedException();
+            Dictionary<string, string> Parameters = new Dictionary<string, string>
+            {
+                { AlpacaConstants.X_PARAMETER_NAME, X.ToString(CultureInfo.InvariantCulture) },
+                { AlpacaConstants.Y_PARAMETER_NAME, Y.ToString(CultureInfo.InvariantCulture) },
+                { AlpacaConstants.Z_PARAMETER_NAME, Z.ToString(CultureInfo.InvariantCulture) }
+            };
+            RemoteDevice.Send<NoReturnValue>(CreateParameters(longDeviceResponseTimeout, "Move", MemberTypes.Method), Parameters, HttpMethod.Put);
         }
 
         public void MoveAbsolute(double X, double Y, double Z)
         {
-            throw new System.NotImplementedException();
+            Dictionary<string, string> Parameters = new Dictionary<string, string>
+            {
+                { AlpacaConstants.X_PARAMETER_NAME, X.ToString(CultureInfo.InvariantCulture) },
+                { AlpacaConstants.Y_PARAMETER_NAME, Y.ToString(CultureInfo.InvariantCulture) },
+                { AlpacaConstants.Z_PARAMETER_NAME, Z.ToString(CultureInfo.InvariantCulture) }
+            };
+            RemoteDevice.Send<NoReturnValue>(CreateParameters(longDeviceResponseTimeout, "MoveAbsolute", MemberTypes.Method), Parameters, HttpMethod.Put);
         }
 
         public void Sync(double X, double Y, double Z)
         {
-            throw new System.NotImplementedException();
+            Dictionary<string, string> Parameters = new Dictionary<string, string>
+            {
+                { AlpacaConstants.X_PARAMETER_NAME, X.ToString(CultureInfo.InvariantCulture) },
+                { AlpacaConstants.Y_PARAMETER_NAME, Y.ToString(CultureInfo.InvariantCulture) },
+                { AlpacaConstants.Z_PARAMETER_NAME, Z.ToString(CultureInfo.InvariantCulture) }
+            };
+            RemoteDevice.Send<NoReturnValue>(CreateParameters(longDeviceResponseTimeout, "Sync", MemberTypes.Method), Parameters, HttpMethod.Put);
         }
 
         #endregion

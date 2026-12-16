@@ -129,7 +129,20 @@
         /// </summary>
         public const string ISO8601_DATE_FORMAT_STRING = "yyyy-MM-ddTHH:mm:ss.fffffff";
 
-        // Constants shared by Remote Client Drivers and the ASCOM remote device
+        /// <summary>
+        /// X HTTP parameter name
+        /// </summary>
+        public const string X_PARAMETER_NAME = "X";
+
+        /// <summary>
+        /// Y HTTP parameter name
+        /// </summary>
+        public const string Y_PARAMETER_NAME = "Y";
+
+        /// <summary>
+        /// Z HTTP parameter name
+        /// </summary>
+        public const string Z_PARAMETER_NAME = "Z";
 
         /// <summary>
         /// Alpaca API URL base string
